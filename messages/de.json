@@ -1,0 +1,39 @@
+{
+  "common": {
+    "bookTable": "Tisch reservieren",
+    "seeMenu": "Speisekarte",
+    "whatsapp": "WhatsApp",
+    "home": "Start",
+    "menu": "Speisekarte",
+    "openShort": "Geöffnet",
+    "closedShort": "Geschlossen"
+  },
+  "menu": {
+    "title": "Speisekarte",
+    "intro": "Preise inklusive Servicegebühr.",
+    "search": "Gerichte suchen",
+    "veg": "Vegetarisch",
+    "vegan": "Vegan",
+    "mild": "Nicht scharf",
+    "soldOut": "Ausverkauft",
+    "spicy": "Scharf",
+    "rate": "Hat es geschmeckt? Bewerten Sie uns",
+    "rateButton": "Bewerten",
+    "noMatch": "Keine Gerichte gefunden",
+    "clear": "Filter löschen",
+    "price": "Preis",
+    "allergens": "Allergene",
+    "back": "Zurück zur Karte",
+    "language": "Sprache",
+    "currency": "Währung",
+    "close": "Schließen"
+  },
+  "categories": {
+    "breakfast": "Frühstück",
+    "rice": "Reis und Curry",
+    "kottu": "Kottu",
+    "seafood": "Meeresfrüchte",
+    "drinks": "Getränke",
+    "desserts": "Desserts"
+  }
+}
