@@ -349,6 +349,10 @@ export const sampleBookings = (): Booking[] => [
   b("B-107", "Kenji Sato", 1, "18:00", 2, true, "", "confirmed", "+81 90 1234 5678"),
   b("B-108", "Priya Nair", 3, "13:00", 3, false, "", "new", "+91 98765 43210"),
   b("B-101", "Marc Dubois", -1, "19:00", 2, false, "", "confirmed", "+33 6 12 34 56 78"),
+  // Tour groups booked by phone: they fill some slots, so the booking page shows full times.
+  b("B-102", "Lanka Trails tour group", 0, "18:00", 20, true, "Group menu", "confirmed", "+94 77 456 7890"),
+  b("B-103", "Perera family", 0, "19:30", 18, false, "Birthday, cake at 9 pm", "confirmed", "+94 71 567 8901"),
+  b("B-109", "Ceylon Rail Tours group", 1, "18:00", 22, true, "", "confirmed", "+94 76 678 9012"),
 ];
 
 function b(
