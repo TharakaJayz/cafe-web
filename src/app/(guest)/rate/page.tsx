@@ -1,19 +1,10 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/coming-soon";
+import { RateMeal } from "@/components/rate/rate-meal";
+import { getRestaurant } from "@/lib/data/repository";
 
-export const metadata: Metadata = { title: "Rate your meal" };
+export const metadata: Metadata = { title: "Rate your meal", robots: { index: false } };
 
-export default function RatePage() {
-  return (
-    <ComingSoon
-      screen="G8"
-      title="How was your meal?"
-      items={[
-        "Five large stars, no login",
-        "4–5 stars: thank you and Share it on Google",
-        "1–3 stars: private message to the owner, optional WhatsApp number",
-        "One rating per phone per day",
-      ]}
-    />
-  );
+// Opens from the QR code on the bill. No login.
+export default async function RatePage() {
+  return <RateMeal restaurant={await getRestaurant()} />;
 }
