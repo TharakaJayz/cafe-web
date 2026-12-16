@@ -8,6 +8,11 @@
     "feedback": "கருத்துகள்",
     "settings": "அமைப்புகள்",
     "viewSite": "இணையதளம் பார்க்க",
-    "logout": "வெளியேறு"
+    "logout": "வெளியேறு",
+    "todayShort": "இன்று",
+    "bookingsShort": "முன்பதிவு",
+    "ordersShort": "ஆர்டர்கள்",
+    "menuShort": "மெனு",
+    "more": "மேலும்"
   }
 }

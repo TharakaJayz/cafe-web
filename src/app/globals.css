@@ -16,6 +16,19 @@
   --color-night: #14261e;
   --color-line: #e6dccb;
   --color-sand: #eae3d6;
+  --color-sand-ink: #5d564a;
+  --color-clay-ink: #7a2f14;
+  --color-honey: #fbebcb;
+  --color-honey-ink: #7a5408;
+  --color-stone: #cfc6b5;
+  --color-star-off: #d6ccb9;
+  --color-paper: #f3eee4;
+  --color-night-2: #1b3328;
+  --color-night-3: #1e3a2e;
+  --color-night-line: #2b4a3b;
+  --color-night-text: #c9d3c9;
+  --color-night-muted: #b9c2b5;
+  --color-whatsapp: #1e7a4c;
 
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
@@ -29,12 +42,18 @@
   --animate-ken-burns: ken-burns 6s var(--ease-soft) both;
   --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-ring: pulse-ring 2s infinite;
+  --animate-pop: pop 0.5s var(--ease-soft) both;
+  --animate-sheet-up: sheet-up 0.3s var(--ease-soft) both;
+  --animate-toast-in: toast-in 0.25s var(--ease-soft) both;
 
   @keyframes rise { from { transform: translateY(105%); } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
   @keyframes clip-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes ken-burns { from { transform: scale(1.08); } }
   @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
   @keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.6); opacity: 0; } }
 }
 

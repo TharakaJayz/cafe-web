@@ -98,6 +98,20 @@
     "feedback": "Feedback",
     "settings": "Settings",
     "viewSite": "View website",
-    "logout": "Log out"
+    "logout": "Log out",
+    "dashboard": "Dashboard",
+    "todayShort": "Today",
+    "bookingsShort": "Bookings",
+    "ordersShort": "Orders",
+    "menuShort": "Menu",
+    "more": "More",
+    "newItems": "new",
+    "ownerOnly": "Owner only",
+    "ownerName": "{name} (owner)",
+    "staffName": "{name} (staff)",
+    "fullAccess": "Full access",
+    "dailyOnly": "Daily tasks only",
+    "language": "Dashboard language",
+    "loading": "Loading…"
   }
 }

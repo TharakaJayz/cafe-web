@@ -12,15 +12,17 @@ import { guestLocales, localeCookie, localeNames, type Locale } from "@/i18n/loc
 import { categoryIds, type Currency, type Dish, type Restaurant, type Special } from "@/lib/data/types";
 import { formatPrice, localized } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useDemoStore } from "@/lib/data/use-store";
+import { todayIso } from "@/lib/dates";
 import { DishSheet } from "./dish-sheet";
 
 type Filter = "veg" | "vegan" | "mild";
 const currencies: Currency[] = ["LKR", "USD", "EUR"];
 
 export function MenuView({
-  dishes,
-  special,
-  rates,
+  dishes: serverDishes,
+  special: serverSpecial,
+  rates: serverRates,
   locale,
 }: {
   dishes: Dish[];
@@ -37,6 +39,11 @@ export function MenuView({
   const [filters, setFilters] = useState<Set<Filter>>(new Set());
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  // Live data (sold-out switches, prices, today's special) once the store is available.
+  const live = useDemoStore();
+  const dishes = live?.dishes ?? serverDishes;
+  const rates = live?.restaurant.rates ?? serverRates;
+  const special = live ? (live.special && live.special.showUntil >= todayIso() ? live.special : null) : serverSpecial;
 
   // Remember the guest's currency on this phone.
   useEffect(() => {
