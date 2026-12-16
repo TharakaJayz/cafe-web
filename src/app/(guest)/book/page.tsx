@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/coming-soon";
+import { BookForm } from "@/components/book/book-form";
+import { getRestaurant } from "@/lib/data/repository";
 
-export const metadata: Metadata = { title: "Book a table" };
+export const metadata: Metadata = {
+  title: "Book a table",
+  description: "Book a table or a sunset table at Spice Rock Café in Ella. We confirm on WhatsApp.",
+};
 
-export default function BookPage() {
-  return (
-    <ComingSoon
-      screen="G4"
-      title="Book a table"
-      items={[
-        "Day chips for the next 7 days, plus other date",
-        "Time chips for lunch, sunset and dinner; full times crossed out",
-        "Number of guests with + and −; sunset table switch",
-        "Name and WhatsApp number, with inline errors",
-        "Summary card and Send on WhatsApp, then the request-sent screen (G5)",
-      ]}
-    />
-  );
+export default async function BookPage() {
+  return <BookForm restaurant={await getRestaurant()} />;
 }

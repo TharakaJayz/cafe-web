@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { IconBrandWhatsapp, IconCalendarEvent, IconToolsKitchen2 } from "@tabler/icons-react";
 import { whatsappLink } from "@/lib/format";
 
@@ -10,6 +13,9 @@ export function BottomBar({
   whatsapp: string;
   labels: { menu: string; book: string; whatsapp: string };
 }) {
+  // Form pages show their own bottom panel with the Send button instead.
+  const pathname = usePathname();
+  if (pathname === "/book" || pathname === "/preorder") return null;
   return (
     <nav
       aria-label="Quick actions"
