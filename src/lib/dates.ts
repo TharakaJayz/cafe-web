@@ -29,7 +29,7 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /** 0 = Monday … 6 = Sunday, matching OpeningHours.day. */
-export function weekdayIndex(iso: string): number {
+export function weekdayIso(iso: string): number {
   return (utc(iso).getUTCDay() + 6) % 7;
 }
 
