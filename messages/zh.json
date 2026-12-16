@@ -1,0 +1,39 @@
+{
+  "common": {
+    "bookTable": "预订餐桌",
+    "seeMenu": "查看菜单",
+    "whatsapp": "WhatsApp 联系",
+    "home": "首页",
+    "menu": "菜单",
+    "openShort": "营业中",
+    "closedShort": "已打烊"
+  },
+  "menu": {
+    "title": "菜单",
+    "intro": "价格已含服务费。",
+    "search": "搜索菜品",
+    "veg": "素食",
+    "vegan": "纯素",
+    "mild": "不辣",
+    "soldOut": "已售罄",
+    "spicy": "辣",
+    "rate": "用餐满意吗？给我们评分",
+    "rateButton": "评分",
+    "noMatch": "没有找到菜品",
+    "clear": "清除筛选",
+    "price": "价格",
+    "allergens": "过敏原",
+    "back": "返回菜单",
+    "language": "语言",
+    "currency": "货币",
+    "close": "关闭"
+  },
+  "categories": {
+    "breakfast": "早餐",
+    "rice": "米饭和咖喱",
+    "kottu": "炒饼",
+    "seafood": "海鲜",
+    "drinks": "饮品",
+    "desserts": "甜点"
+  }
+}

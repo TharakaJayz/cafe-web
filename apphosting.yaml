@@ -1,0 +1,5 @@
+# Firebase App Hosting settings. Firebase web config values are set as
+# environment variables in the App Hosting console (see .env.example).
+runConfig:
+  minInstances: 0
+  maxInstances: 2

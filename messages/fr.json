@@ -1,0 +1,39 @@
+{
+  "common": {
+    "bookTable": "Réserver une table",
+    "seeMenu": "Voir le menu",
+    "whatsapp": "WhatsApp",
+    "home": "Accueil",
+    "menu": "Menu",
+    "openShort": "Ouvert",
+    "closedShort": "Fermé"
+  },
+  "menu": {
+    "title": "Menu",
+    "intro": "Service compris.",
+    "search": "Rechercher un plat",
+    "veg": "Végétarien",
+    "vegan": "Végan",
+    "mild": "Non épicé",
+    "soldOut": "Épuisé",
+    "spicy": "Épicé",
+    "rate": "Vous avez aimé ? Notez-nous",
+    "rateButton": "Noter",
+    "noMatch": "Aucun plat trouvé",
+    "clear": "Effacer les filtres",
+    "price": "Prix",
+    "allergens": "Allergènes",
+    "back": "Retour au menu",
+    "language": "Langue",
+    "currency": "Devise",
+    "close": "Fermer"
+  },
+  "categories": {
+    "breakfast": "Petit-déjeuner",
+    "rice": "Riz et curry",
+    "kottu": "Kottu",
+    "seafood": "Fruits de mer",
+    "drinks": "Boissons",
+    "desserts": "Desserts"
+  }
+}

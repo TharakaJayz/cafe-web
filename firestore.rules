@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// Roles live in users/{uid}: { restaurantId, role: "owner" | "staff" }.
+// Guests never sign in; they can read public data and create requests only.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function member(rid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.restaurantId == rid;
+    }
+    function role() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isOwner(rid) { return member(rid) && role() == "owner"; }
+    function isTeam(rid) { return member(rid) && role() in ["owner", "staff"]; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function phoneOk(v) { return v is string && v.size() >= 7 && v.size() <= 20; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false; // created by the owner through an admin script for now
+    }
+
+    match /restaurants/{rid} {
+      allow read: if true;
+      // Staff may flip the daily switches; everything else is owner-only.
+      allow update: if isOwner(rid) || (isTeam(rid) && onlyChanges(["status"]));
+
+      match /dishes/{dishId} {
+        allow read: if true;
+        allow create, delete: if isOwner(rid);
+        // Staff can mark sold out and fix text, but never change the price.
+        allow update: if isOwner(rid)
+          || (isTeam(rid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["priceLkr"]));
+      }
+
+      match /special/{docId} {
+        allow read: if true;
+        allow write: if isTeam(rid);
+      }
+
+      match /events/{eventId} {
+        allow read: if true;
+        allow write: if isTeam(rid);
+      }
+
+      match /bookings/{bookingId} {
+        allow read: if isTeam(rid);
+        allow create: if request.resource.data.keys().hasOnly(["name", "phone", "date", "time", "guests", "sunset", "note", "status", "createdAt"])
+          && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+          && phoneOk(request.resource.data.phone)
+          && request.resource.data.guests is int && request.resource.data.guests >= 1 && request.resource.data.guests <= 12
+          && request.resource.data.status == "new";
+        allow update: if isTeam(rid) && onlyChanges(["status"]);
+        allow delete: if isOwner(rid);
+      }
+
+      match /orders/{orderId} {
+        allow read: if isTeam(rid);
+        allow create: if request.resource.data.status == "new"
+          && phoneOk(request.resource.data.phone)
+          && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 30;
+        allow update: if isTeam(rid) && onlyChanges(["status"]);
+        allow delete: if isOwner(rid);
+      }
+
+      match /feedback/{feedbackId} {
+        allow read: if isTeam(rid);
+        allow create: if request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 3
+          && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+        allow update: if isTeam(rid) && onlyChanges(["handled"]);
+        allow delete: if isOwner(rid);
+      }
+    }
+  }
+}
