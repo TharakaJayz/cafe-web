@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loginAs } from "./helpers";
+import { editStore, loginAs } from "./helpers";
 
 test("dashboard redirects to login without a session", async ({ page }) => {
   await page.goto("/owner");
@@ -25,13 +25,6 @@ test("demo login sets the session and log out clears it", async ({ page, isMobil
 
 test("the menu reads the shared demo store", async ({ page }) => {
   await page.goto("/menu");
-  await page.evaluate(() => {
-    const raw = localStorage.getItem("spice-rock-demo-v1");
-    const saved = raw ? JSON.parse(raw) : null;
-    if (!saved) throw new Error("demo store was not saved");
-    saved.state.dishes.find((d: { id: string }) => d.id === "jackfruit").soldOut = true;
-    localStorage.setItem("spice-rock-demo-v1", JSON.stringify(saved));
-  });
-  await page.reload();
+  await editStore(page, `state.dishes.find((d) => d.id === "jackfruit").soldOut = true;`);
   await expect(page.getByRole("button", { name: /Jackfruit curry and red rice/ })).toContainText("Sold out");
 });
