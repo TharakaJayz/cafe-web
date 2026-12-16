@@ -9,7 +9,8 @@ import { Chip } from "@/components/ui/chip";
 import { ButtonLink } from "@/components/ui/button";
 import { DishPhoto } from "@/components/guest/dish-card";
 import { guestLocales, localeCookie, localeNames, type Locale } from "@/i18n/locales";
-import { categoryIds, type Currency, type Dish, type Restaurant, type Special } from "@/lib/data/types";
+import { categoryIds, type Dish, type Restaurant, type Special } from "@/lib/data/types";
+import { currencies, useCurrency } from "@/lib/use-currency";
 import { formatPrice, localized } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useDemoStore } from "@/lib/data/use-store";
@@ -17,7 +18,6 @@ import { todayIso } from "@/lib/dates";
 import { DishSheet } from "./dish-sheet";
 
 type Filter = "veg" | "vegan" | "mild";
-const currencies: Currency[] = ["LKR", "USD", "EUR"];
 
 export function MenuView({
   dishes: serverDishes,
@@ -35,7 +35,7 @@ export function MenuView({
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [currency, setCurrency] = useState<Currency>("LKR");
+  const [currency, pickCurrency] = useCurrency();
   const [filters, setFilters] = useState<Set<Filter>>(new Set());
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -45,25 +45,12 @@ export function MenuView({
   const rates = live?.restaurant.rates ?? serverRates;
   const special = live ? (live.special && live.special.showUntil >= todayIso() ? live.special : null) : serverSpecial;
 
-  // Remember the guest's currency on this phone.
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("currency") as Currency | null;
-      if (saved && currencies.includes(saved)) setCurrency(saved);
-    } catch {}
-  }, []);
   // Signature dish links from the home page open the dish directly.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (id && dishes.some((d) => d.id === id)) setOpenId(id);
   }, [dishes]);
 
-  const pickCurrency = (c: Currency) => {
-    setCurrency(c);
-    try {
-      localStorage.setItem("currency", c);
-    } catch {}
-  };
   const pickLocale = (l: Locale) => {
     document.cookie = `${localeCookie}=${l}; path=/; max-age=31536000; samesite=lax`;
     startTransition(() => router.refresh());

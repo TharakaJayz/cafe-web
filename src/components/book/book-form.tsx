@@ -11,7 +11,6 @@ import {
   ChipRow,
   ErrorText,
   Field,
-  SelectInput,
   StepCard,
   Stepper,
   Switch,
@@ -38,19 +37,7 @@ import { addDays, longDate, shortDay, todayIso } from "@/lib/dates";
 import { openState, whatsappLink } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { dayLabel } from "./day-label";
-
-export const countryCodes = [
-  ["🇱🇰", "+94"],
-  ["🇬🇧", "+44"],
-  ["🇩🇪", "+49"],
-  ["🇷🇺", "+7"],
-  ["🇫🇷", "+33"],
-  ["🇨🇳", "+86"],
-  ["🇳🇱", "+31"],
-  ["🇮🇳", "+91"],
-  ["🇦🇺", "+61"],
-  ["🇺🇸", "+1"],
-] as const;
+import { PhoneField } from "./phone-field";
 
 export const LAST_BOOKING_KEY = "spice-rock-last-booking";
 
@@ -310,32 +297,19 @@ export function BookForm({ restaurant: serverRestaurant }: { restaurant: Restaur
                 />
               )}
             </Field>
-            <Field label={t("phone")} error={errors.phone}>
-              {(p) => (
-                <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-2.5">
-                  <SelectInput aria-label={t("countryCode")} value={code} onChange={(e) => setCode(e.target.value)}>
-                    {countryCodes.map(([flag, c]) => (
-                      <option key={c} value={c}>
-                        {flag} {c}
-                      </option>
-                    ))}
-                  </SelectInput>
-                  <TextInput
-                    {...p}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel-national"
-                    enterKeyHint="next"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhone(e.target.value);
-                      clearError("phone");
-                    }}
-                    placeholder={t("phonePlaceholder")}
-                  />
-                </div>
-              )}
-            </Field>
+            <PhoneField
+              label={t("phone")}
+              countryLabel={t("countryCode")}
+              error={errors.phone}
+              code={code}
+              onCode={setCode}
+              value={phone}
+              onChange={(v) => {
+                setPhone(v);
+                clearError("phone");
+              }}
+              placeholder={t("phonePlaceholder")}
+            />
             <Field label={t("note")} optional={t("optional")}>
               {(p) => (
                 <TextArea
