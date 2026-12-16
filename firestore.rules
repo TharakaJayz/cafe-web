@@ -47,7 +47,7 @@ service cloud.firestore {
 
       match /bookings/{bookingId} {
         allow read: if isTeam(rid);
-        allow create: if request.resource.data.keys().hasOnly(["name", "phone", "date", "time", "guests", "sunset", "note", "status", "createdAt"])
+        allow create: if request.resource.data.keys().hasOnly(["ref", "name", "phone", "date", "time", "guests", "sunset", "note", "status", "createdAt"])
           && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
           && phoneOk(request.resource.data.phone)
           && request.resource.data.guests is int && request.resource.data.guests >= 1 && request.resource.data.guests <= 12
@@ -58,7 +58,10 @@ service cloud.firestore {
 
       match /orders/{orderId} {
         allow read: if isTeam(rid);
-        allow create: if request.resource.data.status == "new"
+        allow create: if request.resource.data.keys().hasOnly(["ref", "name", "phone", "date", "time", "how", "guesthouse", "items", "totalLkr", "note", "status", "createdAt"])
+          && request.resource.data.status == "new"
+          && request.resource.data.how in ["pickup", "deliver"]
+          && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
           && phoneOk(request.resource.data.phone)
           && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 30;
         allow update: if isTeam(rid) && onlyChanges(["status"]);
@@ -67,10 +70,17 @@ service cloud.firestore {
 
       match /feedback/{feedbackId} {
         allow read: if isTeam(rid);
-        allow create: if request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 3
+        allow create: if request.resource.data.keys().hasOnly(["stars", "text", "phone", "createdAt", "handled"])
+          && request.resource.data.handled == false
+          && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 3
           && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
         allow update: if isTeam(rid) && onlyChanges(["handled"]);
         allow delete: if isOwner(rid);
+      }
+
+      // Staff accounts list: owner only (staff can't see or change it).
+      match /staff/{staffId} {
+        allow read, write: if isOwner(rid);
       }
     }
   }
