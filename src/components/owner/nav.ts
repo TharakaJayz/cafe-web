@@ -8,7 +8,7 @@ import {
   IconToolsKitchen2,
 } from "@tabler/icons-react";
 
-export type Role = "owner" | "staff";
+export type { Role } from "@/lib/data/types";
 
 export const ownerNav = [
   { href: "/owner", key: "today", icon: IconSun, ownerOnly: false, mobile: true },

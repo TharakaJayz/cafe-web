@@ -8,6 +8,11 @@
     "feedback": "ප්‍රතිචාර",
     "settings": "සැකසුම්",
     "viewSite": "වෙබ් අඩවිය බලන්න",
-    "logout": "ඉවත් වන්න"
+    "logout": "ඉවත් වන්න",
+    "todayShort": "අද",
+    "bookingsShort": "වෙන්කිරීම්",
+    "ordersShort": "ඇණවුම්",
+    "menuShort": "මෙනුව",
+    "more": "තවත්"
   }
 }
