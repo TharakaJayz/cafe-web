@@ -30,7 +30,7 @@ export function Story({ text }: { text: string }) {
         <span
           key={i}
           className={
-            i < lit ? "text-ink transition-colors duration-300" : "text-[#C9C0AE] transition-colors duration-300"
+            i < lit ? "text-ink transition-colors duration-300" : "text-ink/60 transition-colors duration-300"
           }
         >
           {w}{" "}

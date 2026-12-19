@@ -5,7 +5,7 @@ export function OpenBadge({ open, label, className }: { open: boolean; label: st
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap",
-        open ? "bg-tea-soft text-tea" : "bg-clay-soft text-clay",
+        open ? "bg-tea-soft text-tea" : "bg-clay-soft text-clay-ink",
         className,
       )}
     >

@@ -203,21 +203,23 @@ export function MenuView({
                         onClick={() => setOpenId(d.id)}
                         className={cn(
                           "grid w-full grid-cols-[88px_1fr] items-center gap-3 rounded-[18px] border border-line bg-card p-3 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(20,38,30,.08)] sm:grid-cols-[120px_1fr_auto] sm:gap-5",
-                          d.soldOut && "opacity-55",
                         )}
                       >
-                        <DishPhoto dish={d} className="aspect-[4/3] overflow-hidden rounded-xl bg-tea-soft" />
+                        <DishPhoto
+                          dish={d}
+                          className={cn("aspect-[4/3] overflow-hidden rounded-xl bg-tea-soft", d.soldOut && "opacity-50 grayscale")}
+                        />
                         <div>
-                          <h3 className={cn("text-lg sm:text-xl", d.soldOut && "line-through")}>
+                          <h3 className={cn("text-lg sm:text-xl", d.soldOut && "text-muted line-through")}>
                             {localized(d.name, locale)}
                           </h3>
                           <p className="line-clamp-2 text-sm text-muted">{localized(d.description, locale)}</p>
                           <Tags dish={d} />
-                          <p className="mt-1 font-bold text-clay sm:hidden">
+                          <p className={cn("mt-1 font-bold sm:hidden", d.soldOut ? "text-muted" : "text-clay")}>
                             {p.main} {p.sub && <span className="text-xs font-medium text-muted">{p.sub}</span>}
                           </p>
                         </div>
-                        <p className="hidden text-right font-bold text-clay sm:block">
+                        <p className={cn("hidden text-right font-bold sm:block", d.soldOut ? "text-muted" : "text-clay")}>
                           {p.main}
                           {p.sub && <span className="block text-xs font-medium text-muted">{p.sub}</span>}
                         </p>
@@ -269,12 +271,12 @@ export function Tags({ dish }: { dish: Dish }) {
         </span>
       ))}
       {dish.spice >= 2 && (
-        <span className="rounded-full bg-clay-soft px-2 py-0.5 text-xs font-semibold text-clay">
+        <span className="rounded-full bg-clay-soft px-2 py-0.5 text-xs font-semibold text-clay-ink">
           {t("spicy")} {"●".repeat(dish.spice)}
         </span>
       )}
       {dish.soldOut && (
-        <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-[#5d564a]">{t("soldOut")}</span>
+        <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-sand-ink">{t("soldOut")}</span>
       )}
     </div>
   );

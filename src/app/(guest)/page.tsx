@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
@@ -23,6 +24,12 @@ import { getDishes, getEvents, getRestaurant, getSpecial } from "@/lib/data/repo
 import { sampleReviews } from "@/lib/data/sample";
 import { formatPrice, localized, whatsappLink } from "@/lib/format";
 import type { Locale } from "@/i18n/locales";
+
+export const metadata: Metadata = {
+  title: { absolute: "Spice Rock Café · Ella, Sri Lanka" },
+  description:
+    "Rooftop café in Ella with Sri Lankan rice and curry, Ella tea and sunset tables. See the menu, book a table or pre-order a hiker breakfast.",
+};
 
 const container = "mx-auto max-w-[1240px] px-4 md:px-8";
 
