@@ -424,5 +424,33 @@
     "msgNew": "Hi {name}, this is {restaurant} about your booking {ref} for {when}.",
     "msgConfirmed": "Hi {name}, your table at {restaurant} is confirmed: {when}, {count, plural, one {# person} other {# people}}. See you then! (Ref {ref})",
     "msgDeclined": "Hi {name}, sorry, we can't take your booking {ref} for {when}. Could we offer you another time?"
+  },
+  "orders": {
+    "title": "Pre-orders",
+    "text": "One tap moves an order to the next step. Message the guest when it's ready.",
+    "tabs": "Order steps",
+    "new": "New",
+    "preparing": "Preparing",
+    "ready": "Ready",
+    "collected": "Collected",
+    "nothing": "Nothing here.",
+    "pickup": "Pick up",
+    "deliver": "Deliver to {place}",
+    "note": "Note",
+    "start": "Start preparing",
+    "markReady": "Mark ready",
+    "markCollected": "Mark collected",
+    "whatsapp": "WhatsApp {name}",
+    "whatsappShort": "WhatsApp",
+    "toastPreparing": "{ref} is being prepared.",
+    "toastReady": "{ref} is ready. Tap WhatsApp on the card to tell {name}.",
+    "toastCollected": "{ref} collected. Done!",
+    "msgNew": "Hi {name}, this is {restaurant} about your pre-order {ref}.",
+    "msgPreparing": "Hi {name}, we've started preparing your pre-order {ref}.",
+    "msgReady": "Hi {name}, your pre-order {ref} is ready! {how} See you soon.",
+    "msgCollected": "Hi {name}, thanks for collecting your pre-order {ref}. Enjoy your day!",
+    "howPickup": "Come and collect it any time from the café.",
+    "howDeliver": "We're bringing it to {place}.",
+    "itemsCount": "{count, plural, one {# item} other {# items}}"
   }
 }
