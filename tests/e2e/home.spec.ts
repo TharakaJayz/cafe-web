@@ -38,7 +38,8 @@ test("sold-out dish is greyed on the menu after the switch changes", async ({ pa
   await expect(dish).not.toContainText("Sold out");
   await editStore(page, `state.dishes.find((d) => d.id === "chicken-kottu").soldOut = true;`);
   await expect(dish).toContainText("Sold out");
-  await expect(dish).toHaveClass(/opacity-55/);
+  // The photo is greyed and the name struck through; the text stays readable.
+  await expect(dish.getByRole("heading", { name: "Chicken kottu" })).toHaveClass(/line-through/);
 });
 
 test("menu deep link opens the dish with its allergens", async ({ page }) => {

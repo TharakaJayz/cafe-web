@@ -16,3 +16,13 @@
 - **O9 Settings** (owner only): hours, booking limits, exchange rates, WhatsApp number, table QR codes, staff accounts
 
 Staff can do daily tasks but can't change prices, settings or staff accounts.
+
+## Phone-only screen
+- **More** (`/owner/more`): the fifth bottom tab. Specials and events, Feedback, Settings (locked for staff), View website, dashboard language, Log out.
+
+## Responsive rules
+- Base styles are for 360–400px; `sm`, `md` and `lg` add layout for larger screens.
+- Guest pages: bottom action bar (Menu · Book · WhatsApp) on phones, hidden from `lg`; hidden on Book and Pre-order, which have their own sticky summary.
+- Dashboard: bottom tabs (Today · Bookings · Orders · Menu · More) below `lg`, sidebar from `lg`.
+- Dialogs: bottom sheets on phones, centred dialogs on desktop. Esc closes, focus stays inside, and they fit the screen height.
+- Checked for no horizontal scroll at 320, 360, 390, 412, 768, 1024, 1440 and 1920px (`tests/e2e/responsive.spec.ts`).
