@@ -43,6 +43,7 @@ test("delivery needs a guesthouse, then the order is sent", async ({ page }) => 
   const popup = page.waitForEvent("popup");
   await send(page).click();
   const wa = await popup;
+  await wa.waitForURL(/wa\.me/);
   expect(decodeURIComponent(wa.url())).toContain("How: Deliver to Green Hill Homestay");
   await expect(page).toHaveURL(/\/preorder\/sent\?ref=P-232/);
   await expect(page.getByRole("heading", { name: "Order sent" })).toBeVisible();

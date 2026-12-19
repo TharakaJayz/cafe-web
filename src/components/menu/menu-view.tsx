@@ -46,10 +46,20 @@ export function MenuView({
   const special = live ? (live.special && live.special.showUntil >= todayIso() ? live.special : null) : serverSpecial;
 
   // Signature dish links from the home page open the dish directly.
+  // /menu#<dishId> opens that dish, on load and when the hash changes.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (id && dishes.some((d) => d.id === id)) setOpenId(id);
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id && dishes.some((d) => d.id === id)) setOpenId(id);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
   }, [dishes]);
+  const closeDish = () => {
+    setOpenId(null);
+    if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
 
   const pickLocale = (l: Locale) => {
     document.cookie = `${localeCookie}=${l}; path=/; max-age=31536000; samesite=lax`;
@@ -244,7 +254,7 @@ export function MenuView({
         </aside>
       </div>
 
-      {open && <DishSheet dish={open} locale={locale} price={price(open.priceLkr)} onClose={() => setOpenId(null)} />}
+      {open && <DishSheet dish={open} locale={locale} price={price(open.priceLkr)} onClose={closeDish} />}
     </div>
   );
 }

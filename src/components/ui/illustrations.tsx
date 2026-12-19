@@ -71,3 +71,33 @@ export function Wave({ color, className }: { color: string; className?: string }
     </svg>
   );
 }
+
+/** Drawn map preview until the Google Maps embed is set up. */
+export function MapArt({ labels }: { labels: { station: string; street: string; railway: string; name: string } }) {
+  return (
+    <svg viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice" aria-hidden className="block size-full">
+      <rect width="700" height="420" fill="#EFE6D3" />
+      <path d="M0 300q160-40 300-20t400-60" stroke="#C9D9C2" strokeWidth="70" fill="none" />
+      <path d="M-10 120q200 40 340 30t380 40" stroke="#fff" strokeWidth="16" fill="none" />
+      <path d="M300 -10q-20 180 40 440" stroke="#fff" strokeWidth="12" fill="none" />
+      <path d="M-10 230q250-30 720 10" stroke="#8a7f6a" strokeWidth="4" strokeDasharray="14 10" fill="none" />
+      <rect x="160" y="200" width="70" height="28" rx="6" fill="#1E4D3A" />
+      <text x="195" y="219" textAnchor="middle" fontSize="13" fontFamily="Manrope Variable, sans-serif" fill="#fff" fontWeight="700">
+        {labels.station}
+      </text>
+      <text x="420" y="110" fontSize="14" fontFamily="Manrope Variable, sans-serif" fill="#5F6358">
+        {labels.street}
+      </text>
+      <text x="520" y="250" fontSize="14" fontFamily="Manrope Variable, sans-serif" fill="#5F6358">
+        {labels.railway}
+      </text>
+      <circle cx="370" cy="150" r="34" fill="#E3A72F" opacity=".25" />
+      <path d="M370 112c-17 0-30 13-30 29 0 22 30 47 30 47s30-25 30-47c0-16-13-29-30-29z" fill="#B04722" />
+      <circle cx="370" cy="141" r="10" fill="#fff" />
+      <text x="410" y="178" fontSize="15" fontFamily="Fraunces Variable, serif" fill="#1F2A24">
+        {labels.name}
+      </text>
+      <path d="M232 214q60-10 120-54" stroke="#1E4D3A" strokeWidth="3" strokeDasharray="4 6" fill="none" />
+    </svg>
+  );
+}

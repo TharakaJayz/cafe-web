@@ -3,20 +3,32 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { IconMountain } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/ui/button";
 import { OpenBadge } from "./open-badge";
 import { cn } from "@/lib/utils";
+import type { Restaurant } from "@/lib/data/types";
+import { useDemoStore } from "@/lib/data/use-store";
+import { openState, to12h } from "@/lib/format";
 
 type Props = {
-  name: string;
-  open: boolean;
-  openLabel: string;
-  openShort: string;
+  restaurant: Restaurant;
   labels: { menu: string; book: string; specials: string; preorder: string; visit: string; bookTable: string };
 };
 
-export function SiteHeader({ name, open, openLabel, openShort, labels }: Props) {
+export function SiteHeader({ restaurant, labels }: Props) {
+  const t = useTranslations("common");
+  const r = useDemoStore()?.restaurant ?? restaurant;
+  const name = r.name;
+  const state = openState(r);
+  const open = state.open;
+  const openLabel = open
+    ? t("openNow", { time: to12h(state.closes) })
+    : state.closedToday
+      ? t("closedToday")
+      : t("closedNow", { time: to12h(state.opens) });
+  const openShort = open ? t("openShort") : state.closedToday ? t("closedToday") : t("closedShort");
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
