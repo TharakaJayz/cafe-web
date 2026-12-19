@@ -1,5 +1,6 @@
 import { isFirebaseConfigured } from "@/lib/firebase/config";
 import { todayIso } from "@/lib/dates";
+import { blobToDataUrl, resizeImage } from "@/lib/image";
 import * as demo from "./demo-store";
 import { sampleDishes, samplePacks, sampleRestaurant, sampleSpecial, sampleEvents } from "./sample";
 import type {
@@ -104,15 +105,11 @@ export async function advancePreOrder(order: PreOrder): Promise<PreOrderStatus> 
   return order.status;
 }
 
-/** Demo mode keeps the photo as a data URL; Firebase mode uploads it to Storage. */
+/** Photos are shrunk first. Demo mode keeps the photo as a data URL; Firebase mode uploads it to Storage. */
 export async function uploadDishPhoto(file: File, dishId: string): Promise<string> {
-  if (isFirebaseConfigured) return (await firestore()).uploadDishPhoto(file, dishId);
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
+  const small = await resizeImage(file);
+  if (isFirebaseConfigured) return (await firestore()).uploadDishPhoto(small, dishId);
+  return blobToDataUrl(small);
 }
 
 export const resetDemoData = () => demo.resetDemo();

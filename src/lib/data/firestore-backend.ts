@@ -130,12 +130,12 @@ export const setStatus = (status: Partial<RestaurantStatus>) =>
 export const saveStaffMember = ({ id, ...member }: StaffMember) => setDoc(doc(col("staff"), id), member);
 export const removeStaffMember = (id: string) => deleteDoc(doc(col("staff"), id));
 
-export async function uploadDishPhoto(file: File, dishId: string): Promise<string> {
+export async function uploadDishPhoto(file: Blob, dishId: string): Promise<string> {
   const { getStorage, ref, uploadBytes, getDownloadURL } = await import("firebase/storage");
   const app = getFirebaseApp();
   if (!app) throw new Error("Firebase is not configured");
   const target = ref(getStorage(app), `restaurants/${restaurantId}/dishes/${dishId}-${Date.now()}`);
-  await uploadBytes(target, file, { contentType: file.type });
+  await uploadBytes(target, file, { contentType: file.type || "image/jpeg" });
   return getDownloadURL(target);
 }
 
