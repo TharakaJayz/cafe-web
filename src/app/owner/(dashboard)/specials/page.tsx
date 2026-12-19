@@ -1,12 +1,5 @@
-import { ComingSoon } from "@/components/ui/coming-soon";
+import { SpecialsView } from "@/components/owner/specials-view";
 
-export default function Page() {
-  return (
-    <ComingSoon
-      screen="O7"
-      title="Specials and events"
-      backHref="/owner"
-      items={["Post today's special with live preview", "Add and remove events"]}
-    />
-  );
+export default function SpecialsPage() {
+  return <SpecialsView />;
 }
