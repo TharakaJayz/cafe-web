@@ -399,5 +399,30 @@
     "people": "{count, plural, one {# person} other {# people}}",
     "sunset": "sunset",
     "pickupBy": "pick-up"
+  },
+  "bookings": {
+    "title": "Bookings",
+    "text": "Requests arrive on WhatsApp and appear here. Confirm or decline with one tap.",
+    "copyLink": "Copy booking link",
+    "linkCopied": "Link copied",
+    "linkFallback": "Link: {url}",
+    "tabs": "Bookings",
+    "today": "Today",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "emptyTitle": "No bookings here yet",
+    "emptyText": "Share your booking link on Instagram or in WhatsApp chats so guests can book.",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "sunset": "Sunset table",
+    "note": "Note",
+    "whatsapp": "WhatsApp {name}",
+    "whatsappShort": "WhatsApp",
+    "confirm": "Confirm",
+    "decline": "Decline",
+    "toastConfirmed": "{name}: confirmed. Tell them on WhatsApp.",
+    "toastDeclined": "{name}: declined. Tell them on WhatsApp.",
+    "msgNew": "Hi {name}, this is {restaurant} about your booking {ref} for {when}.",
+    "msgConfirmed": "Hi {name}, your table at {restaurant} is confirmed: {when}, {count, plural, one {# person} other {# people}}. See you then! (Ref {ref})",
+    "msgDeclined": "Hi {name}, sorry, we can't take your booking {ref} for {when}. Could we offer you another time?"
   }
 }
