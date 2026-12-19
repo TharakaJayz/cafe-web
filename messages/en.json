@@ -546,5 +546,30 @@
     "errEventName": "Enter an event name.",
     "add": "Add",
     "toastEventAdded": "Event added"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "text": "Private messages from guests who rated 1 to 3 stars. Happy guests were sent to Google instead.",
+    "summary": "This week",
+    "ratings": "Ratings this week (sample)",
+    "google": "Sent to Google reviews",
+    "waiting": "Waiting for you",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "noNumber": "No number left",
+    "reply": "Reply",
+    "replyMessage": "Hello, thank you for telling us about your visit to Spice Rock Café. We're sorry it wasn't a 5-star experience and would like to make it right.",
+    "markHandled": "Mark as handled",
+    "handled": "Handled",
+    "toastHandled": "Marked as handled",
+    "emptyTitle": "No private feedback",
+    "emptyText": "When a guest rates 1 to 3 stars, their message shows up here.",
+    "ago": {
+      "justNow": "just now",
+      "minutesAgo": "{count} min ago",
+      "todayAt": "today, {time}",
+      "yesterdayAt": "yesterday, {time}",
+      "daysAgo": "{count} days ago",
+      "lastWeek": "over a week ago"
+    }
   }
 }

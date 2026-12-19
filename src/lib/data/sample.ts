@@ -482,3 +482,6 @@ export function sampleState(): StoreState {
     staff: clone(sampleStaff),
   };
 }
+
+/** Demo figure: guests who rated 4 or 5 stars and were sent on to Google this week. */
+export const sampleGoogleSentThisWeek = 31;
