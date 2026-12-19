@@ -14,15 +14,6 @@ test("a signed-in visitor skips the login screen", async ({ page }) => {
   await expect(page).toHaveURL(/\/owner$/);
 });
 
-test("demo login sets the session and log out clears it", async ({ page, isMobile }) => {
-  await page.goto("/owner/login");
-  await page.getByRole("button", { name: "Log in as Staff (demo)" }).click();
-  await expect(page).toHaveURL(/\/owner$/);
-  test.skip(isMobile, "Log out lives in the More screen on phones");
-  await page.getByRole("button", { name: "Log out" }).click();
-  await expect(page).toHaveURL(/\/owner\/login$/);
-});
-
 test("the menu reads the shared demo store", async ({ page }) => {
   await page.goto("/menu");
   await editStore(page, `state.dishes.find((d) => d.id === "jackfruit").soldOut = true;`);

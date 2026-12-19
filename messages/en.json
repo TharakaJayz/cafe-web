@@ -16,7 +16,8 @@
     "sample": "Sample content for the demo",
     "openShort": "Open now",
     "closedShort": "Closed",
-    "closedToday": "Closed today"
+    "closedToday": "Closed today",
+    "undo": "Undo"
   },
   "home": {
     "where": "Main Street, Ella · 5 minutes from the station",
@@ -329,5 +330,33 @@
     "menu": "See the menu",
     "home": "Home",
     "whatsapp": "WhatsApp us"
+  },
+  "login": {
+    "title": "Log in",
+    "subtitle": "For the owner and staff of Spice Rock Café.",
+    "panelTitle": "Run your café from your phone",
+    "panelText": "Switch the menu, see today's bookings and answer guests, in English, Sinhala or Tamil.",
+    "demoNote": "Demo: any email and password works.",
+    "email": "Email",
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "stay": "Stay signed in on this phone",
+    "demoRole": "Log in as (demo)",
+    "owner": "Owner",
+    "staff": "Staff",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "forgot": "Forgot password?",
+    "resetSent": "We've sent a reset link to {email}",
+    "resetNeedsEmail": "Enter your email above first, then tap Forgot password.",
+    "errEmail": "Enter your email address.",
+    "errEmailFormat": "Enter an email like name@example.com.",
+    "errPassword": "Your password needs at least 6 characters.",
+    "errWrong": "That email and password don't match. Try again or reset your password.",
+    "errNoRole": "This account isn't set up for the dashboard yet. Ask the owner.",
+    "errNetwork": "Couldn't log in. Check your connection and try again.",
+    "language": "Language",
+    "backToSite": "Back to the website"
   }
 }
