@@ -1,16 +1,5 @@
-import { ComingSoon } from "@/components/ui/coming-soon";
+import { BookingsView } from "@/components/owner/bookings-view";
 
-export default function Page() {
-  return (
-    <ComingSoon
-      screen="O3"
-      title="Bookings"
-      backHref="/owner"
-      items={[
-        "Tabs: today, upcoming, past",
-        "Card per booking: name, time, guests, sunset table, note",
-        "WhatsApp the guest, Confirm, Decline with Undo",
-      ]}
-    />
-  );
+export default function BookingsPage() {
+  return <BookingsView />;
 }
