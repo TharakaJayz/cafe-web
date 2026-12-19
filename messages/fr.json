@@ -6,7 +6,8 @@
     "home": "Accueil",
     "menu": "Menu",
     "openShort": "Ouvert",
-    "closedShort": "Fermé"
+    "closedShort": "Fermé",
+    "closedToday": "Fermé aujourd'hui"
   },
   "menu": {
     "title": "Menu",
@@ -26,7 +27,8 @@
     "back": "Retour au menu",
     "language": "Langue",
     "currency": "Devise",
-    "close": "Fermer"
+    "close": "Fermer",
+    "category": "Catégorie"
   },
   "categories": {
     "breakfast": "Petit-déjeuner",
@@ -204,5 +206,44 @@
     "alreadyTitle": "Merci, vous avez déjà noté aujourd'hui",
     "alreadyText": "Une note par téléphone et par jour. À bientôt, nous l'espérons.",
     "footnote": "Cette page s'ouvre avec le QR code sur l'addition. Sans compte, une note par téléphone et par jour."
+  },
+  "home": {
+    "noSpecial": "Pas encore de plat du jour. Demandez à votre serveur.",
+    "galleryText": "Les plats, le toit-terrasse et la vue. Touchez une photo pour l'ouvrir.",
+    "openMap": "Ouvrir la carte dans Google Maps",
+    "mapNote": "Aperçu de la carte. Le vrai site intègre Google Maps.",
+    "step1": "Sortez de la gare et tournez à gauche dans Main Street.",
+    "step2": "Marchez 400 m après la gare routière.",
+    "step3": "Repérez l'enseigne verte en arche et montez l'escalier.",
+    "closedDay": "Fermé",
+    "photoRooftop": "Le toit au coucher du soleil",
+    "photoNight": "Ella la nuit",
+    "photoBox": "Boîte petit-déjeuner randonnée"
+  },
+  "gallery": {
+    "open": "Ouvrir la photo : {caption}",
+    "viewer": "Photos",
+    "count": "{current} sur {total}",
+    "close": "Fermer",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "swipe": "Photos, glissez sur le côté"
+  },
+  "allergens": {
+    "egg": "œuf",
+    "gluten": "gluten",
+    "coconut": "noix de coco",
+    "dairy": "lait",
+    "mustard": "graines de moutarde",
+    "shellfish": "crustacés",
+    "fish": "poisson",
+    "nuts": "fruits à coque"
+  },
+  "notFound": {
+    "title": "Cette page s'est égarée",
+    "text": "Elle est peut-être montée sur Ella Rock. Essayez plutôt :",
+    "menu": "Voir le menu",
+    "home": "Accueil",
+    "whatsapp": "WhatsApp"
   }
 }

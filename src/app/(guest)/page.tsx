@@ -9,20 +9,21 @@ import {
   IconRoute,
   IconShoppingBag,
   IconStar,
-  IconSunset2,
   IconToolsKitchen2,
 } from "@tabler/icons-react";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
-import { HillsScene, DishArt, Wave } from "@/components/ui/illustrations";
+import { HillsScene, MapArt, Wave } from "@/components/ui/illustrations";
+import { Gallery, type GalleryItem } from "@/components/guest/gallery";
+import { HoursList } from "@/components/guest/hours-list";
+import { TodaySection } from "@/components/guest/today-section";
 import { Reveal } from "@/components/ui/reveal";
 import { DishPhoto } from "@/components/guest/dish-card";
 import { Story } from "@/components/guest/story";
 import { getDishes, getEvents, getRestaurant, getSpecial } from "@/lib/data/repository";
 import { sampleReviews } from "@/lib/data/sample";
-import { formatLkr, formatPrice, localized, openState, to12h, whatsappLink } from "@/lib/format";
+import { formatPrice, localized, whatsappLink } from "@/lib/format";
 import type { Locale } from "@/i18n/locales";
 
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const container = "mx-auto max-w-[1240px] px-4 md:px-8";
 
 export default async function HomePage() {
@@ -37,7 +38,16 @@ export default async function HomePage() {
   ]);
   const loc = locale as Locale;
   const signature = dishes.filter((d) => d.signature).slice(0, 4);
-  const today = openState(r).today;
+  const pick = (id: string) => dishes.find((d) => d.id === id);
+  const gallery: GalleryItem[] = [
+    { kind: "hills", caption: t("photoRooftop") },
+    ...["jackfruit", "hopper", "tea", "catch"].flatMap((id) => {
+      const d = pick(id);
+      return d ? [{ kind: "dish" as const, palette: d.palette, cup: d.kind === "cup", caption: localized(d.name, loc) }] : [];
+    }),
+    { kind: "hills", night: true, caption: t("photoNight") },
+    { kind: "dish", palette: ["#E3ECE4", "#E3A72F", "#B04722"], caption: t("photoBox") },
+  ];
 
   const quick = [
     { href: "/menu", icon: IconToolsKitchen2, label: t("quickMenu") },
@@ -85,7 +95,7 @@ export default async function HomePage() {
                 <HillsScene />
               </div>
             </div>
-            <div className="absolute bottom-6 left-3 flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-[0_12px_32px_rgba(20,38,30,.14)] lg:-left-7 lg:bottom-12">
+            <div className="absolute bottom-6 left-3 flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-lg lg:-left-7 lg:bottom-12">
               <span className="font-display text-3xl">{r.rating.value}</span>
               <span>
                 <span className="block tracking-[2px] text-turmeric" aria-label={`${r.rating.value} out of 5 stars`}>
@@ -164,59 +174,17 @@ export default async function HomePage() {
       </section>
 
       {/* Specials and events (night section) */}
-      <Wave color="#14261E" />
-      <section id="specials" className="-mt-px bg-night py-16 text-[#EDE6D6] md:py-24">
+      <Wave color="var(--color-night)" />
+      <section id="specials" className="-mt-px bg-night py-16 text-cream md:py-24">
         <div className={container}>
           <Reveal className="mb-8 md:mb-10">
             <h2 className="text-4xl text-cream md:text-5xl">{t("todayTitle")}</h2>
-            <p className="mt-3 text-[#B9C2B5]">{t("todayText")}</p>
+            <p className="mt-3 text-night-muted">{t("todayText")}</p>
           </Reveal>
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-            {special && (
-              <Reveal className="rounded-t-[200px] rounded-b-[20px] border-2 border-[#2B4A3B] bg-[#0F1D17] px-6 pt-16 pb-10 text-center md:px-11 md:pt-18">
-                <p className="font-hand text-4xl leading-none text-turmeric-2">{t("todaysSpecial")}</p>
-                <h3 className="mt-3 mb-2 text-3xl text-cream">{localized(special.title, loc)}</h3>
-                <p className="text-[#B9C2B5]">{localized(special.note, loc)}</p>
-                <p className="mt-3 font-hand text-3xl text-turmeric-2">{formatLkr(special.priceLkr)}</p>
-              </Reveal>
-            )}
-            <div className="grid gap-4">
-              {events.map((e, i) => {
-                const date = new Date(`${e.date}T00:00:00`);
-                return (
-                  <Reveal
-                    key={e.id}
-                    delay={i * 80}
-                    className="grid grid-cols-[72px_1fr] items-center gap-4 rounded-[18px] bg-[#1B3328] p-4 sm:grid-cols-[96px_1fr_auto] sm:gap-5 sm:p-5"
-                  >
-                    <div className="rounded-xl bg-turmeric py-2 text-center leading-tight font-bold text-ink">
-                      {date.toLocaleDateString("en-GB", { month: "short" })}
-                      <span className="block font-display text-3xl font-medium">{date.getDate()}</span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl text-cream md:text-[22px]">{localized(e.title, loc)}</h3>
-                      <p className="text-[15px] text-[#B9C2B5]">{localized(e.text, loc)}</p>
-                    </div>
-                    <ButtonLink href="/book" size="sm" className="col-span-2 sm:col-span-1">
-                      {tc("book")}
-                    </ButtonLink>
-                  </Reveal>
-                );
-              })}
-              <Reveal className="grid grid-cols-[72px_1fr] items-center gap-4 rounded-[18px] bg-[#1B3328] p-4 sm:grid-cols-[96px_1fr] sm:gap-5 sm:p-5">
-                <div className="grid h-full place-items-center rounded-xl bg-tea-2 py-3 text-white">
-                  <IconSunset2 size={34} aria-hidden />
-                </div>
-                <div>
-                  <h3 className="text-xl text-cream md:text-[22px]">{t("sunsetTitle")}</h3>
-                  <p className="text-[15px] text-[#B9C2B5]">{t("sunsetText")}</p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
+          <TodaySection special={special} events={events} />
         </div>
       </section>
-      <Wave color="#F7F1E6" className="block h-8 w-full bg-night md:h-14" />
+      <Wave color="var(--color-cream)" className="block h-8 w-full bg-night md:h-14" />
 
       {/* Story */}
       <section className="py-16 md:py-20">
@@ -279,22 +247,10 @@ export default async function HomePage() {
         <div className={container}>
           <Reveal className="mb-8">
             <h2 className="text-4xl md:text-5xl">{t("galleryTitle")}</h2>
+            <p className="mt-3 text-muted">{t("galleryText")}</p>
           </Reveal>
-          <Reveal className="grid auto-rows-[150px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4">
-            <div className="col-span-2 row-span-2 overflow-hidden rounded-[18px]">
-              <HillsScene />
-            </div>
-            {dishes.slice(3, 7).map((d) => (
-              <div key={d.id} className="overflow-hidden rounded-[18px]">
-                <DishArt palette={d.palette} kind={d.kind} />
-              </div>
-            ))}
-            <div className="col-span-2 overflow-hidden rounded-[18px] md:col-span-1">
-              <HillsScene night />
-            </div>
-            <div className="hidden overflow-hidden rounded-[18px] md:block">
-              <DishArt palette={dishes[0].palette} />
-            </div>
+          <Reveal>
+            <Gallery items={gallery} />
           </Reveal>
         </div>
       </section>
@@ -307,35 +263,30 @@ export default async function HomePage() {
             <p className="mt-3 text-muted">{t("findText")}</p>
           </Reveal>
           <Reveal className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
-            <div className="relative min-h-[280px] overflow-hidden rounded-3xl border border-line bg-[#EFE6D3] md:min-h-[420px]">
-              {/* Replaced by a Google Maps embed once the restaurant's place is set. */}
-              <div className="absolute inset-0 grid place-items-center text-center text-muted">
-                <span>
-                  <IconMapPin size={44} className="mx-auto text-clay" aria-hidden />
-                  Map of {r.address}
-                </span>
-              </div>
-            </div>
+            {/* TODO(maps): replace this drawing with a Google Maps embed (iframe, loading="lazy")
+                once the restaurant's Place ID is known; keep the aspect ratio to avoid layout shift. */}
+            <a
+              href={r.mapsUrl}
+              target="_blank"
+              rel="noopener"
+              aria-label={t("openMap")}
+              className="relative block aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-sand md:aspect-auto md:min-h-[420px]"
+            >
+              <MapArt
+                labels={{ station: t("mapStation"), street: t("mapStreet"), railway: t("mapRailway"), name: r.name }}
+              />
+              <span className="absolute bottom-3 left-3 rounded-lg bg-card px-2.5 py-1 text-sm text-muted">
+                {t("mapNote")}
+              </span>
+            </a>
             <div className="rounded-3xl border border-line bg-card p-6 md:p-8">
               <h3 className="mb-3 text-2xl">{t("hours")}</h3>
-              <dl>
-                {r.hours.map((h) => (
-                  <div
-                    key={h.day}
-                    className={`flex justify-between border-b border-dashed border-line py-2 text-[15px] ${h.day === today ? "font-bold text-tea" : ""}`}
-                  >
-                    <dt>{days[h.day]}</dt>
-                    <dd>
-                      {to12h(h.opens)} – {to12h(h.closes)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <HoursList restaurant={r} />
               <h3 className="mt-6 mb-2 text-2xl">{t("fromStation")}</h3>
               <ol className="list-decimal space-y-1 pl-5 text-[15px] text-muted">
-                <li>Walk out of the station and turn left onto Main Street.</li>
-                <li>Walk 400 m past the bus stand.</li>
-                <li>Look for the green arch sign and take the stairs up.</li>
+                <li>{t("step1")}</li>
+                <li>{t("step2")}</li>
+                <li>{t("step3")}</li>
               </ol>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href={r.mapsUrl} target="_blank" rel="noopener" className={buttonClass("main")}>

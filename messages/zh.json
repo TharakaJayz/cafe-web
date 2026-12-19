@@ -6,7 +6,8 @@
     "home": "首页",
     "menu": "菜单",
     "openShort": "营业中",
-    "closedShort": "已打烊"
+    "closedShort": "已打烊",
+    "closedToday": "今日休息"
   },
   "menu": {
     "title": "菜单",
@@ -26,7 +27,8 @@
     "back": "返回菜单",
     "language": "语言",
     "currency": "货币",
-    "close": "关闭"
+    "close": "关闭",
+    "category": "类别"
   },
   "categories": {
     "breakfast": "早餐",
@@ -204,5 +206,44 @@
     "alreadyTitle": "谢谢，您今天已经评过分了",
     "alreadyText": "每部手机每天只能评分一次。期待再次见到您。",
     "footnote": "此页面通过账单上的二维码打开。无需登录，每部手机每天评分一次。"
+  },
+  "home": {
+    "noSpecial": "今天还没有发布特色菜。请询问服务员。",
+    "galleryText": "美食、屋顶露台和风景。点击任意照片即可打开。",
+    "openMap": "在 Google 地图中打开",
+    "mapNote": "地图预览。正式网站会嵌入 Google 地图。",
+    "step1": "走出车站，左转进入 Main Street。",
+    "step2": "步行 400 米，经过汽车站。",
+    "step3": "找到绿色拱形招牌，走楼梯上去。",
+    "closedDay": "休息",
+    "photoRooftop": "日落时的屋顶露台",
+    "photoNight": "夜晚的埃拉",
+    "photoBox": "徒步早餐盒"
+  },
+  "gallery": {
+    "open": "打开照片：{caption}",
+    "viewer": "照片",
+    "count": "第 {current} 张，共 {total} 张",
+    "close": "关闭",
+    "previous": "上一张",
+    "next": "下一张",
+    "swipe": "照片，左右滑动"
+  },
+  "allergens": {
+    "egg": "鸡蛋",
+    "gluten": "麸质",
+    "coconut": "椰子",
+    "dairy": "乳制品",
+    "mustard": "芥菜籽",
+    "shellfish": "贝类",
+    "fish": "鱼",
+    "nuts": "坚果"
+  },
+  "notFound": {
+    "title": "这个页面走丢了",
+    "text": "也许它去爬埃拉岩了。试试这些：",
+    "menu": "查看菜单",
+    "home": "首页",
+    "whatsapp": "WhatsApp"
   }
 }

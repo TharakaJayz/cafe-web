@@ -6,7 +6,8 @@
     "home": "Start",
     "menu": "Speisekarte",
     "openShort": "Geöffnet",
-    "closedShort": "Geschlossen"
+    "closedShort": "Geschlossen",
+    "closedToday": "Heute geschlossen"
   },
   "menu": {
     "title": "Speisekarte",
@@ -26,7 +27,8 @@
     "back": "Zurück zur Karte",
     "language": "Sprache",
     "currency": "Währung",
-    "close": "Schließen"
+    "close": "Schließen",
+    "category": "Kategorie"
   },
   "categories": {
     "breakfast": "Frühstück",
@@ -204,5 +206,44 @@
     "alreadyTitle": "Danke, Sie haben heute schon bewertet",
     "alreadyText": "Eine Bewertung pro Telefon und Tag. Wir hoffen, Sie bald wiederzusehen.",
     "footnote": "Diese Seite öffnet sich über den QR-Code auf der Rechnung. Ohne Anmeldung, eine Bewertung pro Telefon und Tag."
+  },
+  "home": {
+    "noSpecial": "Heute noch kein Tagesgericht. Fragen Sie Ihre Bedienung.",
+    "galleryText": "Essen, die Dachterrasse und die Aussicht. Tippen Sie auf ein Foto, um es zu öffnen.",
+    "openMap": "Karte in Google Maps öffnen",
+    "mapNote": "Kartenvorschau. Die echte Seite bettet Google Maps ein.",
+    "step1": "Verlassen Sie den Bahnhof und biegen Sie links in die Main Street ab.",
+    "step2": "Gehen Sie 400 m am Busbahnhof vorbei.",
+    "step3": "Achten Sie auf das grüne Bogenschild und nehmen Sie die Treppe nach oben.",
+    "closedDay": "Geschlossen",
+    "photoRooftop": "Die Dachterrasse bei Sonnenuntergang",
+    "photoNight": "Ella bei Nacht",
+    "photoBox": "Wanderer-Frühstücksbox"
+  },
+  "gallery": {
+    "open": "Foto öffnen: {caption}",
+    "viewer": "Fotos",
+    "count": "{current} von {total}",
+    "close": "Schließen",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "swipe": "Fotos, seitlich wischen"
+  },
+  "allergens": {
+    "egg": "Ei",
+    "gluten": "Gluten",
+    "coconut": "Kokos",
+    "dairy": "Milch",
+    "mustard": "Senfsaat",
+    "shellfish": "Schalentiere",
+    "fish": "Fisch",
+    "nuts": "Nüsse"
+  },
+  "notFound": {
+    "title": "Diese Seite hat sich verlaufen",
+    "text": "Vielleicht ist sie auf den Ella Rock gestiegen. Versuchen Sie stattdessen:",
+    "menu": "Speisekarte",
+    "home": "Startseite",
+    "whatsapp": "WhatsApp"
   }
 }

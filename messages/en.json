@@ -15,7 +15,8 @@
     "backHome": "Back to home",
     "sample": "Sample content for the demo",
     "openShort": "Open now",
-    "closedShort": "Closed"
+    "closedShort": "Closed",
+    "closedToday": "Closed today"
   },
   "home": {
     "where": "Main Street, Ella · 5 minutes from the station",
@@ -51,7 +52,21 @@
     "hours": "Opening hours",
     "fromStation": "From Ella station",
     "directions": "Get directions",
-    "askUs": "Ask us"
+    "askUs": "Ask us",
+    "noSpecial": "No special posted yet today. Ask your waiter.",
+    "galleryText": "Food, the rooftop and the view. Tap any photo to open it.",
+    "openMap": "Open the map in Google Maps",
+    "mapStation": "Station",
+    "mapStreet": "Main Street",
+    "mapRailway": "Railway",
+    "mapNote": "Map preview. The real site embeds Google Maps.",
+    "step1": "Walk out of the station and turn left onto Main Street.",
+    "step2": "Walk 400 m past the bus stand.",
+    "step3": "Look for the green arch sign and take the stairs up.",
+    "closedDay": "Closed",
+    "photoRooftop": "The rooftop at sunset",
+    "photoNight": "Ella after dark",
+    "photoBox": "Hiker breakfast box"
   },
   "menu": {
     "title": "Menu",
@@ -79,7 +94,8 @@
     "back": "Back to menu",
     "language": "Language",
     "currency": "Currency",
-    "close": "Close"
+    "close": "Close",
+    "category": "Category"
   },
   "categories": {
     "breakfast": "Breakfast",
@@ -287,5 +303,31 @@
     "alreadyTitle": "Thanks, you've already rated today",
     "alreadyText": "One rating per phone per day. We hope to see you again soon.",
     "footnote": "This page opens from the QR code on the bill. No login, one rating per phone per day."
+  },
+  "gallery": {
+    "open": "Open photo: {caption}",
+    "viewer": "Photos",
+    "count": "{current} of {total}",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "swipe": "Photos, swipe sideways"
+  },
+  "allergens": {
+    "egg": "egg",
+    "gluten": "gluten",
+    "coconut": "coconut",
+    "dairy": "dairy",
+    "mustard": "mustard seeds",
+    "shellfish": "shellfish",
+    "fish": "fish",
+    "nuts": "nuts"
+  },
+  "notFound": {
+    "title": "This page wandered off",
+    "text": "Maybe it went up Ella Rock. Try one of these instead.",
+    "menu": "See the menu",
+    "home": "Home",
+    "whatsapp": "WhatsApp us"
   }
 }
