@@ -571,5 +571,127 @@
       "daysAgo": "{count} days ago",
       "lastWeek": "over a week ago"
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "text": "Only the owner sees this page.",
+    "locked": {
+      "title": "Only the owner can open settings",
+      "text": "Opening hours, prices, the WhatsApp number and staff accounts are managed by the owner. Ask the owner if something needs to change.",
+      "back": "Back to today"
+    },
+    "hours": {
+      "title": "Opening hours",
+      "open": "Open",
+      "closed": "Closed",
+      "openSwitch": "{day}: open",
+      "opens": "{day}: opens at",
+      "closes": "{day}: closes at",
+      "errTimes": "Closing time must be after opening time.",
+      "save": "Save hours",
+      "saved": "Opening hours saved",
+      "holidays": "Holiday closures",
+      "holidaysText": "On these days the website shows “Closed today” and booking is switched off.",
+      "addHoliday": "Add a holiday closure",
+      "from": "First closed day",
+      "to": "Last closed day",
+      "note": "Note",
+      "optional": "optional",
+      "notePlaceholder": "Staff holiday",
+      "errRange": "The last day can't be before the first day.",
+      "addClosure": "Add closure",
+      "cancel": "Cancel",
+      "closureAdded": "Closure added",
+      "closureRemoved": "Closure removed",
+      "removeClosure": "Remove closure {range}"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "max": "Most guests per time slot",
+      "fewer": "Fewer guests",
+      "more": "More guests",
+      "slots": "Times guests can pick",
+      "slotsText": "Tap a time to switch it on or off.",
+      "group": {
+        "lunch": "Lunch",
+        "sunset": "Sunset",
+        "dinner": "Dinner"
+      },
+      "errSlots": "Switch on at least one time.",
+      "whatsapp": "WhatsApp number for bookings and orders",
+      "errWhatsapp": "Enter a full number with the country code, for example +94 77 123 4567.",
+      "save": "Save bookings",
+      "saved": "Booking settings saved"
+    },
+    "rates": {
+      "title": "Exchange rates",
+      "text": "Used for USD and EUR prices on the menu.",
+      "usd": "1 USD = LKR",
+      "eur": "1 EUR = LKR",
+      "err": "Enter a number above 0.",
+      "save": "Save rates",
+      "saved": "Exchange rates saved"
+    },
+    "qr": {
+      "title": "QR codes for tables",
+      "text": "Print these on table cards or share the link. They open your live pages.",
+      "download": "Download PNG",
+      "copy": "Copy link",
+      "print": "Print",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy. The link is {url}",
+      "alt": "QR code: {name}",
+      "menu": {
+        "name": "Table menu",
+        "use": "Opens the menu",
+        "print": "Scan to see our menu"
+      },
+      "rate": {
+        "name": "Rate your meal",
+        "use": "For the bill folder",
+        "print": "Scan to rate your meal"
+      },
+      "book": {
+        "name": "Book a table",
+        "use": "For Instagram and flyers",
+        "print": "Scan to book a table"
+      },
+      "preorder": {
+        "name": "Pre-order",
+        "use": "For guesthouses",
+        "print": "Scan to pre-order your meal"
+      }
+    },
+    "staff": {
+      "title": "Staff accounts",
+      "empty": "No staff added yet.",
+      "note": "Staff can switch dishes, confirm bookings and move orders. They can't change prices or settings.",
+      "name": "Name",
+      "phone": "WhatsApp number",
+      "add": "Add staff member",
+      "defaultJob": "Staff",
+      "errName": "Enter their name.",
+      "errPhone": "Enter a full number with the country code, for example +94 77 123 4567.",
+      "added": "{name} added",
+      "removed": "{name} removed",
+      "remove": "Remove {name}"
+    },
+    "details": {
+      "title": "Restaurant details",
+      "name": "Name",
+      "address": "Address",
+      "instagram": "Instagram",
+      "optional": "optional",
+      "errName": "Enter the restaurant name.",
+      "errAddress": "Enter the address.",
+      "save": "Save details",
+      "saved": "Details saved"
+    },
+    "demo": {
+      "title": "Demo data",
+      "text": "This site is running in demo mode. Reset brings back the sample bookings, orders and menu.",
+      "button": "Reset demo data",
+      "done": "Demo data reset"
+    }
   }
 }

@@ -97,7 +97,7 @@ export function bookingIcs(b: Booking, r: Pick<Restaurant, "name" | "address">):
   ].join("\r\n");
 }
 
-export function downloadFile(name: string, content: string, type: string) {
+export function downloadFile(name: string, content: BlobPart, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));
   const a = document.createElement("a");
   a.href = url;
