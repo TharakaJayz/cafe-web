@@ -88,3 +88,36 @@
   60% { transform: translateY(0); }
   80% { transform: translateY(-5px); }
 }
+
+/* Printable QR card on Settings: one A6 page with just the code. */
+.qr-print {
+  display: none;
+}
+@media print {
+  @page {
+    size: A6 portrait;
+    margin: 8mm;
+  }
+  body > *:not(.qr-print) {
+    display: none !important;
+  }
+  .qr-print {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 3mm;
+    text-align: center;
+    color: #000;
+  }
+  .qr-print img {
+    width: 78mm;
+    height: 78mm;
+  }
+  .qr-print h2 {
+    font-size: 20pt;
+  }
+  .qr-print-title {
+    font-size: 16pt;
+    font-weight: 700;
+  }
+}
