@@ -1,12 +1,5 @@
-import { ComingSoon } from "@/components/ui/coming-soon";
+import { FeedbackView } from "@/components/owner/feedback-view";
 
 export default function Page() {
-  return (
-    <ComingSoon
-      screen="O8"
-      title="Feedback"
-      backHref="/owner"
-      items={["Private 1–3 star messages", "Reply on WhatsApp, mark as handled", "Weekly summary"]}
-    />
-  );
+  return <FeedbackView />;
 }
